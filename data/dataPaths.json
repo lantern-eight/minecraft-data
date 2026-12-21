@@ -1817,7 +1817,7 @@
       "items": "pc/26.4",
       "language": "pc/26.4",
       "loginPacket": "pc/26.4",
-      "mapIcons": "pc/1.20.2",
+      "mapIcons": "pc/26.4",
       "materials": "pc/26.4",
       "particles": "pc/26.4",
       "protocol": "pc/26.4",
@@ -1825,8 +1825,10 @@
       "sounds": "pc/26.4",
       "tints": "pc/26.4",
       "version": "pc/26.4",
-      "windows": "pc/1.20.3",
-      "proto": "pc/latest"
+      "windows": "pc/26.4",
+      "proto": "pc/latest",
+      "registries": "pc/26.4",
+      "vanillaRecipes": "pc/26.4"
     }
   },
   "bedrock": {
