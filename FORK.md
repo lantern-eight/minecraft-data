@@ -42,6 +42,7 @@ upstream's `master` only adds protocol version numbers.
 | Tag | Date | What changed |
 |---|---|---|
 | `v3.120.0-int.1` | 2026-12-20 | First tag of `integration`: the old `pc26_3-combined` branch (at `d2a8e07`), unchanged, plus this file |
+| `v3.120.0-int.2` | 2026-12-21 | Minecraft 26.4's data: #1358 (the generated data and the protocol) and #1359 (registries, vanilla recipes, 26.4's own windows and map icons, fuller enchantments, the packet checks). 26.3 and older, and Bedrock, are byte for byte what `v3.120.0-int.1` has |
 
 ## Working Here
 
