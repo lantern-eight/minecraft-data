@@ -45,6 +45,7 @@ upstream's `master` only adds protocol version numbers.
 |---|---|---|
 | `v3.120.0-int.1` | 2026-12-20 | First tag of `integration`: the old `pc26_3-combined` branch (at `d2a8e07`), unchanged, plus this file |
 | `v3.120.0-int.2` | 2026-12-21 | Minecraft 26.4's data: #1358 (the generated data and the protocol) and #1359 (registries, vanilla recipes, 26.4's own windows and map icons, fuller enchantments, the packet checks). 26.3 and older, and Bedrock, are byte for byte what `v3.120.0-int.1` has |
+| `v3.120.0-int.3` | 2026-12-22 | Bedrock's entities and effects for each version from 1.16.201, made from its own server (the lists had no mob added since 1.19), and its entity flags numbered as the game has them from 1.19.50. The names of 26.4.1's builds in Java's version list. Java's data is otherwise as in `v3.120.0-int.2` |
 
 ## Working Here
 
