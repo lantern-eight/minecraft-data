@@ -3,7 +3,7 @@
 `lantern-eight/minecraft-data` is a fork of [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraft-data)
 kept for the [Mindcraft-CE Fair-Play Integration Fork](https://github.com/lantern-eight/mindcraft-ce), a Minecraft AI
 player for Java and Bedrock Edition. It carries work that isn't in an upstream release yet: the Minecraft 26.3 data
-from three open pull requests, the 26.4 data from two more, and three fixes of our own. Mindcraft does not install this repository directly. It
+from three open pull requests, the 26.4 data from two more, and five fixes of our own. Mindcraft does not install this repository directly. It
 installs [lantern-eight/node-minecraft-data](https://github.com/lantern-eight/node-minecraft-data), which carries this
 repository's `data/` folder (with `doc/`, `schemas/` and `README.md`) as plain files, copied from a tag of this
 `integration` branch.
@@ -36,6 +36,7 @@ upstream's `master` only adds protocol version numbers.
 | The entity attribute key mapper follows the registry order in 26.1-26.3, so movement speed is read under its own name (`cf005a2`) | our fix, `pc26_3-attribute-mapper` | [#1348](https://github.com/PrismarineJS/minecraft-data/pull/1348) open, 26.3 only; 26.2's is in @Cyverno's [#1344](https://github.com/PrismarineJS/minecraft-data/pull/1344) open; 26.1 only lines its `proto.yml` up with its `protocol.json` | Java | a release has #1348 and #1344 |
 | Bedrock 1.21.60 biomes (used up to 1.26.60) numbered by Bedrock's own ids, so a chunk's biome gets its right name (`e1bcac8`) | our fix, `fix/bedrock-1.21.60-biome-ids` | [#1349](https://github.com/PrismarineJS/minecraft-data/pull/1349) open | Bedrock | a release has #1349 |
 | Bedrock's entities and effects from each server build, 1.16.201 and up: all 139 entities of 1.26.70 (the warden, bogged, breeze, creaking, parched, frostbite and other mobs since 1.19 were missing) with the sizes and kinds of its behavior packs, and Bedrock's own effect numbers (Java 1.17's were used). Generated, by @mc-zuri's [bedrock-data-generator](https://github.com/mc-zuri/bedrock-data-generator) (`333203a4`) | our fix, `fix/bedrock-entities-effects`; the generator and its source are @mc-zuri's | not offered yet | Bedrock | a release has these two files from the generator |
+| Bedrock's entity flags numbered as the game does, 1.19.50 and up: every name in `flags_extended` was one bit low, and from 1.26.20 the flags from 128 on are a group of their own, `flags_extended_2` (`48a408d8`) | our fix, `fix/bedrock-entity-flags` | not offered yet | Bedrock | a release has it |
 | Shears speeds on 26.3's three shears tags: 15, 5 and 2, as vanilla, instead of the generator's 1 (`420c48d`) | our commit, no branch | not offered: without it a bot digs wool stairs and slabs with shears no faster than by hand. It belongs on top of #1345 like #1348 (the generator wrote the 1s), so it waits for that PR to settle | Java | a release has 26.3 with these speeds |
 
 ## Releases
