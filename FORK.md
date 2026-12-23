@@ -3,7 +3,7 @@
 `lantern-eight/minecraft-data` is a fork of [PrismarineJS/minecraft-data](https://github.com/PrismarineJS/minecraft-data)
 kept for the [Mindcraft-CE Fair-Play Integration Fork](https://github.com/lantern-eight/mindcraft-ce), a Minecraft AI
 player for Java and Bedrock Edition. It carries work that isn't in an upstream release yet: the Minecraft 26.3 data
-from three open pull requests, the 26.4 data from two more, and five fixes of our own. Mindcraft does not install this repository directly. It
+from three open pull requests, the 26.4 data from two more, and six fixes of our own. Mindcraft does not install this repository directly. It
 installs [lantern-eight/node-minecraft-data](https://github.com/lantern-eight/node-minecraft-data), which carries this
 repository's `data/` folder (with `doc/`, `schemas/` and `README.md`) as plain files, copied from a tag of this
 `integration` branch.
@@ -39,6 +39,7 @@ upstream's `master` only adds protocol version numbers.
 | Bedrock's entities and effects from each server build, 1.16.201 and up: all 139 entities of 1.26.70 (the warden, bogged, breeze, creaking, parched, frostbite and other mobs since 1.19 were missing) with the sizes and kinds of its behavior packs, and Bedrock's own effect numbers (Java 1.17's were used). Generated, by @mc-zuri's [bedrock-data-generator](https://github.com/mc-zuri/bedrock-data-generator) (`333203a4`) | our fix, `fix/bedrock-entities-effects`; the generator and its source are @mc-zuri's | [#1367](https://github.com/PrismarineJS/minecraft-data/pull/1367) open | Bedrock | a release has these two files from the generator |
 | Bedrock's entity flags numbered as the game does, 1.19.50 and up: every name in `flags_extended` was one bit low, and from 1.26.20 the flags from 128 on are a group of their own, `flags_extended_2` (`48a408d8`). 1.26.10 also listed three names past where its metadata keys end (`7f78c33d`) | our fix, `fix/bedrock-entity-flags` | [#1368](https://github.com/PrismarineJS/minecraft-data/pull/1368) open | Bedrock | a release has it |
 | Shears speeds on 26.3's three shears tags: 15, 5 and 2, as vanilla, instead of the generator's 1 (`420c48d`) | our commit, no branch | not offered: without it a bot digs wool stairs and slabs with shears no faster than by hand. It belongs on top of #1345 like #1348 (the generator wrote the 1s), so it waits for that PR to settle | Java | a release has 26.3 with these speeds |
+| Mushroom stew and the suspicious stews take any two mushrooms on 26.3 and 26.4, as the game's recipes do, where the generated lists had two brown ones alone | our commit, `take/stews-any-two-mushrooms` | not offered: the files exist only in #1345 and #1358 | Java | #1345 and #1358 have it |
 
 ## Releases
 
@@ -48,6 +49,7 @@ upstream's `master` only adds protocol version numbers.
 | `v3.120.0-int.2` | 2026-12-21 | Minecraft 26.4's data: #1358 (the generated data and the protocol) and #1359 (registries, vanilla recipes, 26.4's own windows and map icons, fuller enchantments, the packet checks). 26.3 and older, and Bedrock, are byte for byte what `v3.120.0-int.1` has |
 | `v3.120.0-int.3` | 2026-12-22 | Bedrock's entities and effects for each version from 1.16.201, made from its own server (the lists had no mob added since 1.19), and its entity flags numbered as the game has them from 1.19.50. The names of 26.4.1's builds in Java's version list. Java's data is otherwise as in `v3.120.0-int.2` |
 | `v3.120.0-int.4` | 2026-12-22 | Java 26.2's sounds and loot (from #1344), so the whole suite passes. Bedrock 1.26.10's entity flags as its own protocol has them. Nothing else changes |
+| `v3.120.0-int.5` | 2026-12-23 | Java 26.3 and 26.4: a stew takes any two mushrooms. Nothing else changes |
 
 ## Working Here
 
@@ -65,7 +67,7 @@ upstream's `master` only adds protocol version numbers.
   under Releases and push the branch and the tag. Then carry the data into node-minecraft-data with its
   `tools/carry-data.sh <this clone> <the tag>`, tag that, and point Mindcraft at node-minecraft-data's tag.
 - **Testing:** `cd tools/js && npm install && npm test` (lint, then schema validation and the data audits). It
-  runs offline. 3646 pass, none fail, at `v3.120.0-int.4`. The suite also fails itself
+  runs offline. 3684 pass, none fail, at `v3.120.0-int.5`. The suite also fails itself
   if it takes more than 40 seconds ("the test suite stays fast"), which a busy machine can do.
 
 The system across all the forks is described in Mindcraft's `docs/library-forks.md`.
